@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        /* CSS styling for error and logout messages */
+        .error-msg {
+            color: red;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .logout-msg {
+            color: blue;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Login Page</h1>
+
+<!--
+    Form for login submission.
+    th:action="@{/login}" → Tells Thymeleaf to submit the form to /login (Spring Security login endpoint).
+    method="post" → Uses POST request for authentication.
+-->
+<form th:action="@{/login}" method="post">
+
+    <!-- Error message block -->
+    <!-- th:if="${param.error}" → Displays this block if the URL contains ?error (login failed). -->
+    <div th:if="${param.error}" class="error-msg">
+        Invalid Username or Password. Please try again.
+    </div>
+
+    <!-- Logout message block -->
+    <!-- th:if="${param.logout}" → Displays this block if the URL contains ?logout (after successful logout). -->
+    <div th:if="${param.logout}" class="logout-msg">
+        You have been logged out successfully.
+    </div>
+
+    <!-- Username input field -->
+    <!-- name="username" → Spring Security expects this exact field name. -->
+    <div>
+        <label>Username: </label><input type="text" name="username">
+    </div> <br>
+
+    <!-- Password input field -->
+    <!-- name="password" → Spring Security expects this exact field name. -->
+    <div>
+        <label>Password: </label><input type="password" name="password">
+    </div> <br>
+
+    <!-- Submit button -->
+    <div>
+        <button name="submit" type="submit">Login</button>
+    </div>
+</form>
+</body>
+</html>

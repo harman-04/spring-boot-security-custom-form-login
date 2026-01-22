@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome Page</title>
+</head>
+<body>
+
+<!-- Heading shown after successful login -->
+<h1>LoggedIn Successful!</h1>
+
+<!--
+    Welcome message with logout option.
+    The <form> here is used to trigger Spring Security's logout functionality.
+    - th:action="@{/logout}" → Submits the form to /logout endpoint.
+    - method="post" → Logout requires POST request (Spring Security default).
+    - <button type="submit">Here</button> → Clicking this button logs the user out.
+-->
+<h2>
+    Welcome Back! Click
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Here</button>
+    </form>
+    to logout.
+</h2>
+
+</body>
+</html>
